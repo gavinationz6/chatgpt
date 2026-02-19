@@ -1,0 +1,107 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f8ff;
+  --card: #ffffff;
+  --ink: #12213b;
+  --accent: #4f7dff;
+  --accent-2: #27c499;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #edf3ff, #e9fff5);
+  color: var(--ink);
+}
+
+header,
+footer {
+  text-align: center;
+  padding: 1.2rem;
+}
+
+header h1 {
+  margin-bottom: 0.4rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 8px 24px rgba(35, 56, 102, 0.12);
+}
+
+button,
+select,
+input {
+  border-radius: 10px;
+  border: 1px solid #ced9f8;
+  padding: 0.55rem 0.7rem;
+  margin-top: 0.35rem;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  border: none;
+  margin-right: 0.35rem;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+.quiz-controls {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.output {
+  min-height: 2.4rem;
+  margin-top: 0.55rem;
+  background: #f4f8ff;
+  border-left: 4px solid var(--accent-2);
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+
+.memory-board {
+  margin-top: 0.7rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+}
+
+.memory-card {
+  border: none;
+  aspect-ratio: 1 / 1;
+  background: #dfe8ff;
+  font-size: 1.4rem;
+  border-radius: 10px;
+}
+
+.memory-card.matched {
+  background: #b9f4df;
+}
+
+@media (max-width: 540px) {
+  .memory-board {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

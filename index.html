@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bored No More Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>🚀 Bored No More Hub</h1>
+    <p>Games, learning, and creative challenges for curious 6th graders.</p>
+  </header>
+
+  <main class="grid">
+    <section class="card" id="quick-pick">
+      <h2>✨ Quick Pick</h2>
+      <p>Not sure what to do? Tap for a surprise activity.</p>
+      <button id="activity-btn">Give Me Something Cool</button>
+      <p id="activity-output" class="output"></p>
+    </section>
+
+    <section class="card" id="math-quiz">
+      <h2>🧠 Lightning Math Quiz</h2>
+      <p id="question">Press start to begin!</p>
+      <div class="quiz-controls">
+        <input id="answer" type="number" placeholder="Your answer" />
+        <button id="start-quiz">Start</button>
+        <button id="submit-answer" disabled>Submit</button>
+      </div>
+      <p id="quiz-feedback" class="output"></p>
+      <p id="quiz-score">Score: 0</p>
+    </section>
+
+    <section class="card" id="memory-game">
+      <h2>🎯 Emoji Memory Match</h2>
+      <p>Flip cards and match all pairs!</p>
+      <button id="reset-memory">New Board</button>
+      <div id="memory-board" class="memory-board"></div>
+      <p id="memory-status" class="output"></p>
+    </section>
+
+    <section class="card" id="learn-lab">
+      <h2>📚 Learn Lab</h2>
+      <p>Choose a topic and get a mini lesson + challenge.</p>
+      <select id="topic-select">
+        <option value="science">Science</option>
+        <option value="history">History</option>
+        <option value="coding">Coding</option>
+        <option value="writing">Writing</option>
+      </select>
+      <button id="show-topic">Teach Me</button>
+      <article id="topic-content" class="output"></article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made for when you are bored but your brain still wants adventure 💡</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
