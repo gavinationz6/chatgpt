@@ -160,3 +160,94 @@ showTopicBtn.addEventListener("click", () => {
   const lesson = lessons[topicSelect.value];
   topicContent.innerHTML = `<strong>${lesson.title}</strong><br>${lesson.text}<br><em>${lesson.challenge}</em>`;
 });
+
+const scrambleWords = ["volcano", "fraction", "galaxy", "pyramid", "library", "journey", "kingdom", "mystery"];
+const scrambleWordEl = document.getElementById("scramble-word");
+const scrambleInputEl = document.getElementById("scramble-input");
+const newScrambleBtn = document.getElementById("new-scramble");
+const checkScrambleBtn = document.getElementById("check-scramble");
+const scrambleFeedbackEl = document.getElementById("scramble-feedback");
+
+let currentScrambleWord = "";
+
+function scrambleWord(word) {
+  return word
+    .split("")
+    .sort(() => Math.random() - 0.5)
+    .join("");
+}
+
+function newScrambleRound() {
+  currentScrambleWord = scrambleWords[Math.floor(Math.random() * scrambleWords.length)];
+  scrambleWordEl.textContent = `Scrambled word: ${scrambleWord(currentScrambleWord)}`;
+  scrambleInputEl.value = "";
+  scrambleFeedbackEl.textContent = "";
+}
+
+newScrambleBtn.addEventListener("click", newScrambleRound);
+checkScrambleBtn.addEventListener("click", () => {
+  const guess = scrambleInputEl.value.trim().toLowerCase();
+  if (!guess) {
+    scrambleFeedbackEl.textContent = "Type a guess first!";
+    return;
+  }
+
+  if (guess === currentScrambleWord) {
+    scrambleFeedbackEl.textContent = "Nice! You solved it 🎉";
+  } else {
+    scrambleFeedbackEl.textContent = "Not yet—try again!";
+  }
+});
+newScrambleRound();
+
+const reactionBtn = document.getElementById("reaction-btn");
+const reactionStatus = document.getElementById("reaction-status");
+const reactionBest = document.getElementById("reaction-best");
+
+let reactionTimeout = null;
+let reactionStartTime = null;
+let waitingForGreen = false;
+let bestReaction = null;
+
+reactionBtn.addEventListener("click", () => {
+  if (!waitingForGreen && reactionStartTime === null) {
+    waitingForGreen = true;
+    reactionStatus.textContent = "Wait for GO... don't click early!";
+    reactionBtn.textContent = "Wait...";
+    reactionBtn.classList.add("waiting");
+
+    const delay = Math.floor(Math.random() * 2500) + 1200;
+    reactionTimeout = setTimeout(() => {
+      waitingForGreen = false;
+      reactionStartTime = performance.now();
+      reactionStatus.textContent = "GO! TAP NOW!";
+      reactionBtn.textContent = "TAP!";
+      reactionBtn.classList.remove("waiting");
+      reactionBtn.classList.add("go");
+    }, delay);
+    return;
+  }
+
+  if (waitingForGreen) {
+    clearTimeout(reactionTimeout);
+    waitingForGreen = false;
+    reactionStatus.textContent = "Too early! Try again.";
+    reactionBtn.textContent = "Start Round";
+    reactionBtn.classList.remove("waiting");
+    return;
+  }
+
+  if (reactionStartTime !== null) {
+    const reactionMs = Math.round(performance.now() - reactionStartTime);
+    reactionStatus.textContent = `Your time: ${reactionMs} ms`;
+    reactionBtn.textContent = "Start Round";
+    reactionBtn.classList.remove("go");
+
+    if (bestReaction === null || reactionMs < bestReaction) {
+      bestReaction = reactionMs;
+      reactionBest.textContent = `Best Time: ${bestReaction} ms 🏆`;
+    }
+
+    reactionStartTime = null;
+  }
+});

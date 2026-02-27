@@ -100,6 +100,19 @@ button:hover {
   background: #b9f4df;
 }
 
+#reaction-btn.waiting {
+  background: #f7b500;
+}
+
+#reaction-btn.go {
+  background: #27c499;
+}
+
+#scramble-input {
+  width: 100%;
+  max-width: 320px;
+}
+
 @media (max-width: 540px) {
   .memory-board {
     grid-template-columns: repeat(3, 1fr);
